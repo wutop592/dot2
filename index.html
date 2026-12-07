@@ -180,12 +180,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Main Content: Defaults to Shrunk Floating Standby Mode -->
     <main class="flex-1 px-page-margin pt-gutter-md pb-gutter-xl flex flex-col justify-start gap-gutter-md">
 
-      <!-- Browsing Page Backdrop (Demonstrates the right-edge dimmed floating dot while reading) -->
-      <section id="standby-hint" aria-label="瀏覽頁面示範" class="my-auto flex flex-col gap-gutter-md py-gutter-md pr-12">
+      <!-- Standby Backdrop (Shows reading preview above the centered input box) -->
+      <section id="standby-hint" aria-label="瀏覽頁面示範" class="flex flex-col gap-gutter-md py-gutter-sm">
         <article class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between gap-gutter-xs">
-            <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">閱讀模式示範</span>
-            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">右側有淡化小浮點 →</span>
+            <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">快速查字模式</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">未輸入時自動淡化</span>
           </div>
           <h2 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
             Small Daily Habits Build Lasting Fluency
@@ -197,11 +197,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center justify-between gap-gutter-xs px-gutter-xs">
           <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
-            點右側淡化浮點展開查字，或直接點上方底線單字
+            點下方輸入框立即查字與發音
           </p>
           <button id="open-drawer-from-standby" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant font-body text-label-sm hover:bg-light-surface-container-high">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">history</span>
-            <span data-design-text-token="label-sm">紀錄</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bookmarks</span>
+            <span data-design-text-token="label-sm">紀錄 / 生字本</span>
           </button>
         </div>
       </section>
@@ -295,18 +295,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
-    <!-- Right-Edge Dimmed Floating Dot (Always-on standby trigger on the right side) -->
-    <button id="floating-dot-trigger" type="button" aria-label="展開英文查字輸入框" class="fixed right-gutter-md top-1/2 -translate-y-1/2 z-40 w-12 h-12 rounded-full bg-light-surface-container-lowest border-2 border-light-primary shadow-lg opacity-55 hover:opacity-100 active:scale-95 transition-opacity duration-state-change ease-state-change flex items-center justify-center">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNLP6C8kML5S-4ghnI_HLqgzRPUXfX8S9175roeZmRSQcfLSfNMfs58DA_7TvCXtRvNtlwkb5z2KVsmgltfm27GhyasMgTOFM3Zz-7-Q2Mu6TTrneHNwl8gQ5sLZLtdxvSp5E1k3BYzWA-gquwZdva5SspFmR7th5NLNXnfGW2eCovtRIFdZVQDhhOBxwlxWdd19WUyGZGn5EyZULNQcC5jTOgBn5j4gdNqO9t9yBNEtUURBWx0dFxJSmf2g" alt="展開查字" class="w-9 h-9 rounded-full object-cover">
-    </button>
-
-    <!-- Expanded Floating Quick-Input Bar (Centered in middle of screen when right-edge dot is tapped) -->
-    <div id="floating-input-dock" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-32px)] max-w-[358px] z-40 transition-opacity duration-state-change ease-state-change">
-      <form id="quick-lookup-form" class="flex items-center gap-gutter-xs rounded-full border-2 border-light-primary bg-light-surface-container-lowest px-gutter-md py-gutter-xs shadow-lg">
-        <button id="collapse-to-dot-btn" type="button" aria-label="縮回右側小浮點" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
-          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
-        </button>
-        <input id="word-input" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="輸入英文單字..." aria-label="輸入英文單字查詢中文與發音" class="w-full border-0 bg-transparent py-gutter-xs px-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+    <!-- Direct Centered Quick-Input Bar (Dimmed when idle, wakes on tap) -->
+    <div id="floating-input-dock" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-32px)] max-w-[358px] z-40 opacity-55 transition-opacity duration-state-change ease-state-change">
+      <form id="quick-lookup-form" class="flex items-center gap-gutter-xs rounded-full border-2 border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs shadow-lg">
+        <span id="dock-icon" class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">translate</span>
+        <input id="word-input" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="點一下輸入英文單字..." aria-label="輸入英文單字查詢中文與發音" class="w-full border-0 bg-transparent py-gutter-xs px-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
         <button id="clear-input-btn" type="button" aria-label="清除輸入" class="hidden items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
         </button>
@@ -489,12 +482,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var elRecentCount = document.getElementById('recent-count');
       var elWordbookCount = document.getElementById('wordbook-count');
 
-      var elFloatingDot = document.getElementById('floating-dot-trigger');
-      var elCollapseDotBtn = document.getElementById('collapse-to-dot-btn');
       var elDock = document.getElementById('floating-input-dock');
       var elForm = document.getElementById('quick-lookup-form');
       var elInput = document.getElementById('word-input');
       var elClearBtn = document.getElementById('clear-input-btn');
+      var elDockIcon = document.getElementById('dock-icon');
 
       var elStandbyHint = document.getElementById('standby-hint');
       var elResultSection = document.getElementById('result-section');
@@ -692,20 +684,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         syncStandbyVisibility();
       }
 
-      function expandFromDot() {
-        elFloatingDot.classList.add('hidden');
-        elFloatingDot.classList.remove('flex');
-        elDock.classList.remove('hidden');
-        elInput.focus();
-      }
-
       function minimizeToFloating() {
         elResultSection.classList.add('hidden');
         elHistoryDrawer.classList.add('hidden');
-        elDock.classList.add('hidden');
-        elFloatingDot.classList.remove('hidden');
-        elFloatingDot.classList.add('flex');
         syncStandbyVisibility();
+        dimFloatingBarIfIdle();
       }
 
       function toggleHistoryDrawer(forceOpen) {
@@ -775,15 +758,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      // 8. Right-Edge Floating Dot & Expanded Input Dock
-      elFloatingDot.addEventListener('click', expandFromDot);
-      elCollapseDotBtn.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        minimizeToFloating();
-      });
+      // 8. Direct Centered Input Bar (Dimmed when idle, wakes on tap)
+      function wakeFloatingBar() {
+        elDock.classList.remove('opacity-55');
+        elDock.classList.add('opacity-100');
+        elForm.classList.remove('border-light-outline-variant');
+        elForm.classList.add('border-light-primary');
+        elDockIcon.classList.remove('text-light-on-surface-variant');
+        elDockIcon.classList.add('text-light-primary');
+      }
+
+      function dimFloatingBarIfIdle() {
+        if (document.activeElement !== elInput && !elInput.value.trim()) {
+          elDock.classList.remove('opacity-100');
+          elDock.classList.add('opacity-55');
+          elForm.classList.remove('border-light-primary');
+          elForm.classList.add('border-light-outline-variant');
+          elDockIcon.classList.remove('text-light-primary');
+          elDockIcon.classList.add('text-light-on-surface-variant');
+        }
+      }
 
       elDock.addEventListener('click', function () {
+        wakeFloatingBar();
         elInput.focus();
+      });
+
+      elInput.addEventListener('focus', wakeFloatingBar);
+      elInput.addEventListener('blur', function () {
+        setTimeout(dimFloatingBarIfIdle, 180);
       });
 
       elInput.addEventListener('input', function () {
