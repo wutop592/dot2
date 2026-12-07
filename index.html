@@ -165,19 +165,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="accent-label" data-design-text-token="mono-md">US</span>
         </button>
 
+        <button id="pip-float-btn" type="button" aria-label="開啟系統懸浮小視窗" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-light-surface-container border border-light-outline-variant text-light-on-surface font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">picture_in_picture_alt</span>
+          <span data-design-text-token="label-sm">懸浮窗</span>
+        </button>
+
         <button id="pwa-install-btn" data-component-id="button-install-pwa" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-light-surface-variant text-light-primary font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">install_mobile</span>
-          <span data-design-text-token="label-sm">加入主畫面</span>
+          <span data-design-text-token="label-sm">安裝</span>
         </button>
       </div>
     </header>
 
-    <!-- Main Scrollable Content -->
-    <main class="flex-1 px-page-margin pt-gutter-md pb-32 flex flex-col gap-gutter-lg">
+    <!-- Main Content: Defaults to Shrunk Floating Standby Mode -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-36 flex flex-col justify-end gap-gutter-md">
 
-      <!-- Hero Definition Stage -->
-      <section aria-label="單字釋義與發音">
-        <article id="definition-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Standby Resting Hint (Visible when shrunk/idle, hidden when result or drawer is open) -->
+      <section id="standby-hint" aria-label="常駐浮動待機狀態" class="my-auto flex flex-col items-center text-center gap-gutter-md py-gutter-xl">
+        <div class="w-14 h-14 rounded-2xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzj_49gucPTXAVec98LILehPqdC1NGuPvA_kdJoF5gVl_IQ4ybaLukaFJYlV0w0NxRkW6it78zEQRsKfQeZJNqoEqVWBrDsS6v8ERV4MPn9RzRegkoeDliAAcGW4f8fkWo42b4VKAUt3Uzfg4lscJ66j4h9V9JnXYD4eb0c2Tg6KFG1ZLxJL5C9MkojTpCLUTee7Qhb-qNqW38HE1g-LJkk1rD-p4cwtmxJJ9aXTcSEivlM-Zs2yqsnmdtkw" alt="LexiFloat" class="w-10 h-10 rounded-lg object-cover">
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">已縮成常駐浮動輸入模式</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            沒輸入時下方輸入框會自動淡化；點一下即可輸入英文單字，立即顯示中文與發音。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-xs">
+          <button type="button" data-quick-word="serendipity" class="quick-sample-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-mono text-mono-md text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">serendipity</button>
+          <button type="button" data-quick-word="ephemeral" class="quick-sample-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-mono text-mono-md text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">ephemeral</button>
+          <button type="button" data-quick-word="resilient" class="quick-sample-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-mono text-mono-md text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">resilient</button>
+        </div>
+
+        <button id="open-drawer-from-standby" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm">展開最近查詢與生字本</span>
+        </button>
+      </section>
+
+      <!-- Floating Definition Result Card (Hidden by default until a word is looked up) -->
+      <section id="result-section" aria-label="單字釋義與發音" class="hidden">
+        <article id="definition-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container-lowest border border-light-primary rounded-xl p-gutter-md flex flex-col gap-gutter-sm shadow-lg">
           <header class="flex items-start justify-between gap-gutter-sm">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-gutter-sm flex-wrap">
@@ -187,9 +216,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p id="word-phonetic" class="font-mono text-mono-md text-light-primary mt-gutter-xs" data-design-text-token="mono-md">/ˌser.ənˈdɪp.ə.ti/</p>
             </div>
 
-            <button id="speak-hero-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="立即發音" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
-              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">volume_up</span>
-            </button>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button id="speak-hero-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="立即發音" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_up</span>
+              </button>
+              <button id="minimize-result-btn" type="button" aria-label="收合回浮動模式" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface-variant shrink-0 hover:bg-light-surface-container-high">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">keyboard_arrow_down</span>
+              </button>
+            </div>
           </header>
 
           <div class="flex flex-col gap-gutter-sm">
@@ -207,12 +241,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-            <div class="flex items-center gap-gutter-xs">
-              <button id="auto-speak-toggle" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-light-surface-container text-light-on-surface-variant font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
-                <span id="auto-speak-icon" class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">graphic_eq</span>
-                <span id="auto-speak-text" data-design-text-token="label-sm">查詢即發音：開</span>
-              </button>
-            </div>
+            <button id="auto-speak-toggle" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg bg-light-surface-container text-light-on-surface-variant font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+              <span id="auto-speak-icon" class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">graphic_eq</span>
+              <span id="auto-speak-text" data-design-text-token="label-sm">查詢即發音：開</span>
+            </button>
 
             <button id="bookmark-hero-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high active:scale-95">
               <span id="bookmark-hero-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">bookmark_add</span>
@@ -222,9 +254,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
       </section>
 
-      <!-- Tabbed History & Vocabulary Wordbook -->
-      <section aria-label="查詢紀錄與生字本">
-        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+      <!-- Collapsible History & Vocabulary Wordbook Drawer (Hidden by default) -->
+      <section id="history-drawer" aria-label="查詢紀錄與生字本" class="hidden">
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs mb-gutter-sm px-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">點擊單字立即重查與發音</span>
+            <button id="close-drawer-btn" type="button" aria-label="收合清單" class="inline-flex items-center gap-gutter-xs text-label-sm text-light-primary font-body px-gutter-xs py-gutter-xs rounded-lg hover:bg-light-surface-container">
+              <span data-design-text-token="label-sm">收合</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+
           <div role="tablist" aria-label="單字清單分類" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-xl bg-light-surface-container border border-light-outline-variant">
             <button role="tab" id="tab-recent" aria-selected="true" aria-controls="panel-recent" tabindex="0" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest text-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change">
               <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
@@ -260,6 +300,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <input id="word-input" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="點一下輸入英文單字..." aria-label="輸入英文單字查詢中文與發音" class="w-full border-0 bg-transparent py-gutter-xs px-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
         <button id="clear-input-btn" type="button" aria-label="清除輸入" class="hidden items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+        <button id="toggle-drawer-dock-btn" type="button" aria-label="展開或收合最近查詢與生字本" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bookmarks</span>
         </button>
         <button id="submit-lookup-btn" type="submit" aria-label="查詢並發音" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-95">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_upward</span>
@@ -431,6 +474,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var elInput = document.getElementById('word-input');
       var elClearBtn = document.getElementById('clear-input-btn');
       var elDockIcon = document.getElementById('dock-icon');
+
+      var elStandbyHint = document.getElementById('standby-hint');
+      var elResultSection = document.getElementById('result-section');
+      var elHistoryDrawer = document.getElementById('history-drawer');
+      var elMinimizeResultBtn = document.getElementById('minimize-result-btn');
+      var elOpenDrawerStandby = document.getElementById('open-drawer-from-standby');
+      var elCloseDrawerBtn = document.getElementById('close-drawer-btn');
+      var elToggleDrawerDockBtn = document.getElementById('toggle-drawer-dock-btn');
+      var elPipBtn = document.getElementById('pip-float-btn');
 
       var elInstallBtn = document.getElementById('pwa-install-btn');
       var elPwaModal = document.getElementById('pwa-modal');
@@ -604,6 +656,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         state.recent = [word].concat(state.recent.filter(function (item) { return item !== word; })).slice(0, 20);
       }
 
+      function syncStandbyVisibility() {
+        var resultOpen = !elResultSection.classList.contains('hidden');
+        var drawerOpen = !elHistoryDrawer.classList.contains('hidden');
+        if (resultOpen || drawerOpen) {
+          elStandbyHint.classList.add('hidden');
+        } else {
+          elStandbyHint.classList.remove('hidden');
+        }
+      }
+
+      function showFloatingResult() {
+        elResultSection.classList.remove('hidden');
+        syncStandbyVisibility();
+      }
+
+      function minimizeToFloating() {
+        elResultSection.classList.add('hidden');
+        elHistoryDrawer.classList.add('hidden');
+        syncStandbyVisibility();
+        dimFloatingBarIfIdle();
+      }
+
+      function toggleHistoryDrawer(forceOpen) {
+        var shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : elHistoryDrawer.classList.contains('hidden');
+        if (shouldOpen) {
+          elHistoryDrawer.classList.remove('hidden');
+        } else {
+          elHistoryDrawer.classList.add('hidden');
+        }
+        syncStandbyVisibility();
+      }
+
       function lookupWord(rawWord, shouldSpeak) {
         var word = (rawWord || '').trim().toLowerCase().replace(/[^a-z-]/g, '');
         if (!word) return;
@@ -611,6 +695,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         state.currentWord = word;
         addRecent(word);
         saveState();
+        showFloatingResult();
 
         if (DICT[word]) {
           renderWordCard(word, DICT[word]);
@@ -803,12 +888,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (ev.target === elPwaModal) closePwaModal();
       });
 
-      // 11. Initial Render
+      // 11. Minimize, Drawer Toggles, Quick Chips & Document PiP Floating Window
+      elMinimizeResultBtn.addEventListener('click', minimizeToFloating);
+      elOpenDrawerStandby.addEventListener('click', function () { toggleHistoryDrawer(true); });
+      elCloseDrawerBtn.addEventListener('click', function () { toggleHistoryDrawer(false); });
+      elToggleDrawerDockBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        toggleHistoryDrawer();
+      });
+
+      document.querySelectorAll('.quick-sample-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var w = chip.getAttribute('data-quick-word');
+          if (w) lookupWord(w, true);
+        });
+      });
+
+      elPipBtn.addEventListener('click', function () {
+        if ('documentPictureInPicture' in window) {
+          window.documentPictureInPicture.requestWindow({ width: 360, height: 220 }).then(function (pipWin) {
+            pipWin.document.body.style.cssText = 'margin:0;padding:12px;font-family:sans-serif;background:#FBF9F6;color:#1B1C1A;';
+            pipWin.document.body.innerHTML =
+              '<div style="display:flex;gap:6px;align-items:center;margin-bottom:10px;">' +
+                '<input id="pip-in" type="search" placeholder="輸入英文單字..." style="flex:1;padding:8px 12px;border-radius:999px;border:1.5px solid #005C55;font-size:15px;outline:none;">' +
+                '<button id="pip-go" style="padding:8px 14px;border-radius:999px;border:0;background:#005C55;color:#fff;font-weight:600;cursor:pointer;">查</button>' +
+              '</div>' +
+              '<div id="pip-out" style="font-size:14px;line-height:1.5;color:#3E4947;">點一下輸入英文單字即可即時查中文與發音</div>';
+            var pipIn = pipWin.document.getElementById('pip-in');
+            var pipGo = pipWin.document.getElementById('pip-go');
+            var pipOut = pipWin.document.getElementById('pip-out');
+            function runPipLookup() {
+              var w = (pipIn.value || '').trim().toLowerCase().replace(/[^a-z-]/g, '');
+              if (!w) return;
+              lookupWord(w, true);
+              var found = DICT[w];
+              pipOut.innerHTML = '<strong style="font-size:17px;color:#1B1C1A;">' + w + '</strong> ' +
+                (found ? '<span style="color:#005C55;">' + (found.phonetic || '') + '</span><br>' + found.zh : '查詢中...');
+            }
+            pipGo.addEventListener('click', runPipLookup);
+            pipIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') runPipLookup(); });
+            pipIn.focus();
+          }).catch(function () {
+            minimizeToFloating();
+          });
+        } else {
+          minimizeToFloating();
+          elDock.click();
+        }
+      });
+
+      // 12. Initial Render (Starts in Shrunk Floating Standby Mode)
       elAccentLabel.textContent = state.accent === 'en-US' ? 'US' : 'UK';
       elAutoSpeakBtn.setAttribute('aria-pressed', String(state.autoSpeak));
       elAutoSpeakText.textContent = state.autoSpeak ? '查詢即發音：開' : '查詢即發音：關';
       renderWordCard(state.currentWord, DICT[state.currentWord] || DICT.serendipity);
       renderLists();
+      minimizeToFloating();
     })();
   </script>
 
